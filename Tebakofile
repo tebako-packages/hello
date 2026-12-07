@@ -32,12 +32,12 @@ exclude:
 # release's own SHA256SUMS at fetch time (common.sh's download_tfs).
 tools:
   repo: "tamatebako/tebako"
-  release: "v2.8.76"
+  release: "v2.8.93"
   sha256:
-    linux-gnu-x86_64: "6712f110f332236c49acfa0c21899860f5c1c8b8859fa7b8e4158e45a96479fb"
-    macos-arm64: "ed0fbc63ae3b352be06bc92088b827c15ac701be23dad29b0d63588d0babc5a2"
-    macos-x86_64: "fadcd0aa96e04123245cbab672ca876440292f194030a1c8254b3b77de518a4f"
-    windows-ucrt64: "0f522a26e4df880ef4171ebbf42b70eff64b35f3d95fb33ca1d574b0654bdf3f"
+    linux-gnu-x86_64: "6c889f1f06936dc95f0bd6be7e8a5ec689af0ae4cba729e30a7c732398447a00"
+    macos-arm64: "533103cf34e4b55b425eacd1ae60c073dfc72a5a9ad30672e09ae4a66e32231d"
+    macos-x86_64: "fab1aa89d0b20f461103e3152cdb07ad7ddd2bb87ef56ff12b33a0fa714da2e9"
+    windows-ucrt64: "aeb2d4a35f66a85b7d2fe1b3af2bd516b4a00d6a35308dc10f1c660203b7be45"
 
 # Signing (spec 09 §9 — opt-in per feedstock): on tag pushes tools/publish
 # signs every payload image (plus SHA256SUMS and the registry itself) with
