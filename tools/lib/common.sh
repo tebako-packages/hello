@@ -35,6 +35,12 @@ tfs_bin() {
   if [ -f "$1/tfs.exe" ]; then printf '%s' "$1/tfs.exe"; else printf '%s' "$1/tfs"; fi
 }
 
+# tebako_bin TOOLSDIR — the leg's verified tebako CLI (tebako.exe on
+# windows-ucrt). The sbom verb's probe/generation binary (the SBOM lane).
+tebako_bin() {
+  if [ -f "$1/tebako.exe" ]; then printf '%s' "$1/tebako.exe"; else printf '%s' "$1/tebako"; fi
+}
+
 # pack_image PLATFORM TOOLSDIR ROOT IMAGE — pack ROOT as the payload IMAGE
 # with the leg's verified tfs CLI: `tfs mkimage --format limnifs` (the
 # product's in-process writer; limnifs is the default tebako image
@@ -91,17 +97,18 @@ fetch_verified() {
   echo "verified: $3 (sha256 $got)" >&2
 }
 
-# download_tfs DESTDIR REPO RELEASE TRIPLET EXPECTED_SHA256
-# Downloads tfs-<version>-<infix>[.exe] from the tamatebako/tebako
-# release as tfs[.exe]. The recipe pin (tools.sha256.<infix>) is the
-# trust anchor AND is cross-checked against the release's own SHA256SUMS
-# (both anchored — the same rule the workflow pin checks follow).
-download_tfs() {
-  local destdir="$1" repo="$2" release="$3" triplet="$4" want="$5"
+# download_tool DESTDIR REPO RELEASE TRIPLET TOOL EXPECTED_SHA256
+# Downloads <tool>-<version>-<infix>[.exe] from the tamatebako/tebako
+# release as <tool>[.exe]. The recipe pin (tools.sha256.<tool>.<infix>)
+# is the trust anchor AND is cross-checked against the release's own
+# SHA256SUMS (both anchored — the same rule the workflow pin checks
+# follow).
+download_tool() {
+  local destdir="$1" repo="$2" release="$3" triplet="$4" tool="$5" want="$6"
   local infix asset base sums got exe
   infix="$(asset_infix "$triplet")"
   exe=""; case "$triplet" in *-windows-ucrt) exe=".exe" ;; esac
-  asset="tfs-${release#v}-${infix}${exe}"
+  asset="${tool}-${release#v}-${infix}${exe}"
   base="https://github.com/${repo}/releases/download/${release}"
   sums="${destdir}/SHA256SUMS.${release}"
   mkdir -p "$destdir"
@@ -110,11 +117,26 @@ download_tfs() {
   fi
   got="$(awk -v a="$asset" '$2 == a {print $1}' "$sums")"
   if [ "$got" != "$want" ]; then
-    echo "download_tfs: pin mismatch for $asset: recipe=$want release=${got:-ABSENT}" >&2
+    echo "download_${tool}: pin mismatch for $asset: recipe=$want release=${got:-ABSENT}" >&2
     return 1
   fi
-  fetch_verified "${base}/${asset}" "$want" "${destdir}/tfs${exe}"
-  chmod +x "${destdir}/tfs${exe}"
+  fetch_verified "${base}/${asset}" "$want" "${destdir}/${tool}${exe}"
+  chmod +x "${destdir}/${tool}${exe}"
+}
+
+# download_tfs DESTDIR REPO RELEASE TRIPLET EXPECTED_SHA256
+# Downloads tfs-<version>-<infix>[.exe] from the tamatebako/tebako release
+# as tfs[.exe] (the imager + the smoke's reader).
+download_tfs() {
+  download_tool "$1" "$2" "$3" "$4" tfs "$5"
+}
+
+# download_tebako DESTDIR REPO RELEASE TRIPLET EXPECTED_SHA256
+# Downloads tebako-<version>-<infix>[.exe] from the tamatebako/tebako
+# release as tebako[.exe] (the sbom verb's probe/generation binary — the
+# SBOM lane).
+download_tebako() {
+  download_tool "$1" "$2" "$3" "$4" tebako "$5"
 }
 
 # download_signer DESTDIR REPO RELEASE SHA256

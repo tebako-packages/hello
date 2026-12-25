@@ -35,7 +35,7 @@ MANIFESTS=(dist/*.manifest.yaml)
 cat dist/SHA256SUMS
 
 # --- resolved registry for this release -------------------------------
-ruby -ryaml -rjson - "$RECIPE" "$TAG" "$REPO" <<'RUBY' > dist/tpkg-registry.yaml
+ruby -ryaml -rjson - "$RECIPE" "$TAG" "$REPO" <<'RUBY' > tpkg-registry.yaml
 recipe, tag, repo = ARGV
 r = YAML.load_file(recipe)
 name = r.fetch('name')
@@ -85,8 +85,11 @@ puts YAML.dump(
   }]
 )
 RUBY
-echo "--- dist/tpkg-registry.yaml ---"
-cat dist/tpkg-registry.yaml
+echo "--- tpkg-registry.yaml ---"
+cat tpkg-registry.yaml
+# The release ships the registry asset AND the root registry (the PR step
+# lands it on main); the same bytes, signed once.
+cp tpkg-registry.yaml dist/tpkg-registry.yaml
 
 # --- signing (spec 09 §9 — opt-in via the recipe's signing: block) -----
 ASCS=()
