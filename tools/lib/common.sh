@@ -101,7 +101,7 @@ fetch_verified() {
 # Downloads <tool>-<version>-<infix>[.exe] from the tamatebako/tebako
 # release as <tool>[.exe]. The recipe pin (tools.sha256.<tool>.<infix>)
 # is the trust anchor AND is cross-checked against the release's own
-# SHA256SUMS (both anchored — the same rule the workflow pin checks
+# write-once <asset>.sha256 sidecar (both anchored — the same rule the workflow pin checks
 # follow).
 download_tool() {
   local destdir="$1" repo="$2" release="$3" triplet="$4" tool="$5" want="$6"
@@ -113,7 +113,7 @@ download_tool() {
   sums="${destdir}/SHA256SUMS.${release}"
   mkdir -p "$destdir"
   if [ ! -f "$sums" ]; then
-    fetch "${base}/SHA256SUMS" "$sums"
+    fetch "${base}/${asset}.sha256" "$sums"
   fi
   got="$(awk -v a="$asset" '$2 == a {print $1}' "$sums")"
   if [ "$got" != "$want" ]; then
