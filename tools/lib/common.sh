@@ -110,7 +110,7 @@ download_tool() {
   exe=""; case "$triplet" in *-windows-ucrt) exe=".exe" ;; esac
   asset="${tool}-${release#v}-${infix}${exe}"
   base="https://github.com/${repo}/releases/download/${release}"
-  sums="${destdir}/SHA256SUMS.${release}"
+  sums="${destdir}/${asset}.sha256"
   mkdir -p "$destdir"
   if [ ! -f "$sums" ]; then
     fetch "${base}/${asset}.sha256" "$sums"
