@@ -115,7 +115,7 @@ jobs:
 
       - name: Rust toolchain (windows-gnu target)
         if: ${{ env.EFFECTIVE_TEBAKO_REF != '' }}
-        uses: dtolnay/rust-toolchain@e43eeffd51aefeea929f4ea14e09fd077153e788 # 1.94.1
+        uses: dtolnay/rust-toolchain@79536f047a033aa558f358128a1e991ee36b3583 # 1.95.0
         with:
           targets: x86_64-pc-windows-gnu
 
