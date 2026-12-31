@@ -32,18 +32,18 @@ exclude:
 # release's own SHA256SUMS at fetch time (common.sh's download_tfs).
 tools:
   repo: "tamatebako/tebako"
-  release: "v2.8.112"
+  release: "v2.8.113"
   sha256:
     tebako:
-      linux-gnu-x86_64: "e7c1edd53f2d635184f250abe27bc62d3a29a9acb923cd60a23c4d6850d0f6e0"
-      macos-arm64: "309aec716ed1bc37396c98f3e85a179512dca9f2d3ed19454b1973b1af3cd493"
-      macos-x86_64: "35f7847879a7efee66d17ba60f6af8f5577d23f877c45558096c11ab1c3f5b7e"
-      windows-ucrt64: "b90f51de952f6aa33457bbc0309bb49922472e64861106010a95c8785f7d04c8"
+      linux-gnu-x86_64: "bfa526b3e677795dd5dd88e0182babd04af892fc7204d3f92066abd087c6b504"
+      macos-arm64: "50945e13a5395bccef79c0e178adc89b7e9f887e7df9dc995da953e817fe408b"
+      macos-x86_64: "0f2e3477a28ae53c50bf238fef4e7cf094bfd05994a2affb75b8f8d7a28cd869"
+      windows-ucrt64: "8af659df2425cd29b18c69739c8eca86f0e508d6e96cbfc4d379f1a2404cce11"
     tfs:
-      linux-gnu-x86_64: "a886cb36368d32a7f76184d859cbcd38dc3f4cf0c61554980821fa99663e1d5c"
-      macos-arm64: "a2f50ac9164679c66865cadd34dd7daea5f6d41183ca12445a1ac2faefe012e6"
-      macos-x86_64: "315f5fcf59a736f5fce8e14220c5deae85c401c78221464650b3f78e6a5f16c0"
-      windows-ucrt64: "f39414eb6f7f426aadc490787d00bea9994c798b3aeb46b62565553b57e9d0d4"
+      linux-gnu-x86_64: "60109fe49db6d9d3e46a434fb2851f82658236f1e526f0417f99943cc58cdf70"
+      macos-arm64: "9098dfc7772d28b66c69970a5eaa77147fb1f36d2acad04a9b2129c6fd7ddaec"
+      macos-x86_64: "caed9baf1b6c2c0c203ea741357efcfe493a1839cbfb7cee094359f3bbb09490"
+      windows-ucrt64: "b7c9c8a4fe2916e7b753f4c8c9ff2b0ffd8e5819d4554214ec042f228413cd38"
 
 # The SBOM lane (replicating the metanorma#168 feedstock template;
 # tebako#1124's standing rules). Every leg emits
